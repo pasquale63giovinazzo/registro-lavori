@@ -167,7 +167,8 @@ function apri(cartella){
   r.push(["Cartella sul PC",`<span class="mono">${esc(p.cartella)}</span>`]);
   if(p.ultima_modifica) r.push(["Ultima modifica",new Date(p.ultima_modifica*1000).toLocaleDateString("it-IT",{day:"2-digit",month:"long",year:"numeric"})]);
   const on=linkSicuro(p.online), gh=p.github?`https://github.com/${p.github}`:"";
-  $("#fCorpo").innerHTML = `<div class="azioni">${on?`<a class="btn" href="${esc(on)}" target="_blank" rel="noopener">Apri il sito</a>`:""}${gh?`<a class="btn chiaro" href="${esc(gh)}" target="_blank" rel="noopener">GitHub</a>`:""}</div>
+  const mod=p.admin&&on?on.replace(/\/+$/,"")+"/admin/":"";
+  $("#fCorpo").innerHTML = `<div class="azioni">${mod?`<a class="btn" href="${esc(mod)}" target="_blank" rel="noopener">Modifica sito</a>`:""}${on?`<a class="btn" href="${esc(on)}" target="_blank" rel="noopener">Apri il sito</a>`:""}${gh?`<a class="btn chiaro" href="${esc(gh)}" target="_blank" rel="noopener">GitHub</a>`:""}</div>
     <dl class="dati">${r.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl>${p.note?`<div class="note">${esc(p.note)}</div>`:""}`;
   $("#foglio").classList.add("aperto"); $("#velo").classList.add("aperto"); $("#chiudi").focus();
 }
